@@ -1,0 +1,334 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lara Molina</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a reporter's marked-up proof. Mono datelines, big grotesque headlines, highlighter marks on what matters. */
+:root {
+  --paper: #f3f5f8;
+  --sheet: #ffffff;
+  --ink: #141a2b;
+  --ink-soft: #4a5368;
+  --rule: #d6dbe5;
+  --mark: #ffe45c;
+  --mark-ink: #141a2b;
+  --accent: #2346d8;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1320; --sheet: #171c2c; --ink: #e9ecf3; --ink-soft: #a3abbf;
+    --rule: #2c3346; --mark: #c9a922; --mark-ink: #0f1320; --accent: #8ea3ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1320; --sheet: #171c2c; --ink: #e9ecf3; --ink-soft: #a3abbf;
+  --rule: #2c3346; --mark: #c9a922; --mark-ink: #0f1320; --accent: #8ea3ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.mono { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+mark { background: linear-gradient(transparent 12%, var(--mark) 12%, var(--mark) 88%, transparent 88%); color: var(--mark-ink); padding: 0 .15em; }
+
+/* Top bar */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
+.top nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.top nav a { color: var(--ink); text-decoration: none; font-family: var(--mono); font-size: .8rem; letter-spacing: .04em; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; }
+
+/* Hero */
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem) 2.5rem; display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: end; }
+.hero > * { min-width: 0; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(3.4rem, 11vw, 8.5rem); line-height: .88; letter-spacing: -.045em; margin: .6rem 0 1.5rem; text-wrap: balance; }
+.lede { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; max-width: 34ch; margin: 0; }
+.lede .dateline { font-family: var(--mono); font-size: .85rem; font-weight: 500; letter-spacing: .04em; }
+.facts { display: grid; gap: 0; border-top: 2px solid var(--ink); }
+.facts div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding-block: .7rem; border-bottom: 1px solid var(--rule); }
+.facts dt { font-family: var(--mono); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); padding-top: .2rem; }
+.facts dd { margin: 0; font-size: 1rem; }
+.facts dl { margin: 0; }
+
+/* Sections */
+section { padding-block: 3.5rem 0; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: .6rem; margin-bottom: 1.75rem; }
+h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.03em; line-height: 1; margin: 0; }
+
+/* Filters */
+.filters { display: flex; gap: .5rem; flex-wrap: wrap; }
+.filters button {
+  font-family: var(--mono); font-size: .76rem; letter-spacing: .05em; text-transform: uppercase;
+  background: transparent; color: var(--ink); border: 1px solid var(--rule); border-radius: 999px;
+  padding: .4rem .85rem; cursor: pointer;
+}
+.filters button:hover { border-color: var(--ink); }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* Featured story */
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); background: var(--sheet); border: 1px solid var(--rule); padding: clamp(1.25rem, 3vw, 2.25rem); margin-bottom: 2.5rem; }
+.feature > * { min-width: 0; }
+.feature h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.02; letter-spacing: -.03em; margin: .5rem 0 1rem; text-wrap: balance; }
+.feature p { margin: 0 0 1rem; color: var(--ink-soft); }
+.pullquote { font-family: var(--body); font-style: italic; font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.35; margin: 0; padding-left: 1.1rem; border-left: 4px solid var(--mark); align-self: center; }
+.pullquote cite { display: block; margin-top: .9rem; font-style: normal; }
+.stats { display: flex; gap: 1.75rem; flex-wrap: wrap; margin-top: 1.25rem; }
+.stats strong { display: block; font-family: var(--display); font-size: 1.8rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* Story list */
+.stories { list-style: none; margin: 0; padding: 0; }
+.story { display: grid; grid-template-columns: 9rem 1fr 9rem; gap: 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--rule); align-items: start; }
+.story > * { min-width: 0; }
+.story h3 { font-family: var(--display); font-weight: 600; font-size: 1.35rem; line-height: 1.15; letter-spacing: -.015em; margin: 0 0 .35rem; text-wrap: balance; }
+.story h3 a { color: var(--ink); text-decoration: none; background-image: linear-gradient(var(--mark), var(--mark)); background-size: 0% 40%; background-position: 0 88%; background-repeat: no-repeat; transition: background-size .25s ease; }
+.story h3 a:hover, .story h3 a:focus-visible { background-size: 100% 40%; }
+.story p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+.tag { justify-self: end; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--ink); padding: .2rem .55rem; border-radius: 2px; white-space: nowrap; }
+.empty { padding-block: 1.5rem; color: var(--ink-soft); }
+
+/* Beats */
+.beats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--rule); }
+.beat { padding: 1.25rem 1.25rem 1.25rem 0; border-bottom: 1px solid var(--rule); }
+.beat + .beat { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+.beat h3 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; margin: .35rem 0 .4rem; letter-spacing: -.01em; }
+.beat p { margin: 0; font-size: .97rem; color: var(--ink-soft); }
+
+/* Recognition timeline */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.timeline li { display: grid; grid-template-columns: 5rem 1fr; gap: 1.5rem; padding-block: .9rem; border-bottom: 1px solid var(--rule); }
+.timeline .yr { font-family: var(--display); font-weight: 800; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.timeline p { margin: 0; }
+.timeline small { color: var(--ink-soft); font-size: .93rem; }
+
+/* Two column */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+.split > * { min-width: 0; }
+
+/* Contact */
+.contact { margin-top: 4rem; background: var(--ink); color: var(--paper); padding: clamp(1.5rem, 4vw, 3rem); display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: end; }
+.contact > * { min-width: 0; }
+.contact h2 { font-size: clamp(2rem, 5vw, 3.4rem); color: var(--paper); }
+.contact p { margin: .9rem 0 0; max-width: 40ch; opacity: .85; }
+.contact .mono { color: var(--paper); opacity: .7; }
+.channels { display: grid; gap: .75rem; }
+.channel { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid color-mix(in srgb, var(--paper) 25%, transparent); padding-bottom: .6rem; }
+.channel span { font-family: var(--mono); font-size: .95rem; user-select: all; overflow-wrap: anywhere; }
+.channel button { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; background: var(--mark); color: var(--mark-ink); border: 0; padding: .4rem .7rem; cursor: pointer; border-radius: 2px; }
+.channel button:focus-visible { outline-color: var(--mark); }
+
+footer { margin-top: 2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero, .feature, .split, .contact { grid-template-columns: 1fr; }
+  .beats { grid-template-columns: 1fr 1fr; }
+  .beat:nth-child(3) { padding-left: 0; border-left: 0; }
+  .story { grid-template-columns: 1fr auto; }
+  .story .date { grid-column: 1 / -1; }
+  .story .tag { grid-row: 1; grid-column: 2; }
+}
+@media (max-width: 520px) {
+  .beats { grid-template-columns: 1fr; }
+  .beat, .beat + .beat { padding-left: 0; border-left: 0; padding-right: 0; }
+  .facts div { grid-template-columns: 6rem 1fr; }
+  .timeline li { grid-template-columns: 3.6rem 1fr; gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="brand">Lara Molina</span>
+    <nav aria-label="Secciones">
+      <a href="#trabajos">Trabajos</a>
+      <a href="#temas">Temas</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="mono">Periodista · Buenos Aires</span>
+      <h1>Lara<br>Molina</h1>
+      <p class="lede"><span class="dateline">CORRIENTES CAPITAL —</span> Cuento historias sobre <mark>trabajo, ciudad y medio ambiente</mark> desde el territorio. Doce años entre la crónica, la investigación con datos y el audio.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Hoy</dt><dd>Redactora de investigación, <em>Diario del Plata</em></dd></div>
+      <div><dt>Formatos</dt><dd>Crónica, investigación, entrevista, pódcast</dd></div>
+      <div><dt>Idiomas</dt><dd>Español, inglés, portugués</dd></div>
+      <div><dt>Formación</dt><dd>Lic. en Ciencias de la Comunicación</dd></div>
+      <div><dt>Disponible</dt><dd>Colaboraciones freelance y fixer en Argentina</dd></div>
+    </dl>
+  </div>
+
+  <section id="trabajos" aria-labelledby="t-trabajos">
+    <div class="sec-head">
+      <h2 id="t-trabajos">Trabajos seleccionados</h2>
+      <div class="filters" role="group" aria-label="Filtrar por formato">
+        <button type="button" id="f-todos" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" id="f-investigacion" data-f="investigacion" aria-pressed="false">Investigación</button>
+        <button type="button" id="f-cronica" data-f="cronica" aria-pressed="false">Crónica</button>
+        <button type="button" id="f-entrevista" data-f="entrevista" aria-pressed="false">Entrevista</button>
+        <button type="button" id="f-audio" data-f="audio" aria-pressed="false">Audio</button>
+      </div>
+    </div>
+
+    <article class="feature" data-kind="investigacion">
+      <div>
+        <span class="mono">Investigación · Diario del Plata · Mar 2026</span>
+        <h3>El río que nadie mide: 40 km de vertidos sin control en el conurbano</h3>
+        <p>Siete meses de trabajo con pedidos de acceso a la información, muestreos independientes y entrevistas con vecinos de tres municipios. La serie llevó a la Legislatura a convocar una audiencia pública.</p>
+        <a href="#trabajos">Leer la serie →</a>
+        <div class="stats">
+          <div><strong>4</strong><span class="mono">entregas</span></div>
+          <div><strong>63</strong><span class="mono">pedidos de información</span></div>
+          <div><strong>18</strong><span class="mono">muestras de agua</span></div>
+        </div>
+      </div>
+      <blockquote class="pullquote">
+        “Acá el agua cambia de color según el día de la semana. Los martes es violeta.”
+        <cite class="mono">— Vecina de Villa Fiorito, entrega 1</cite>
+      </blockquote>
+    </article>
+
+    <ol class="stories" id="stories">
+      <li class="story" data-kind="cronica">
+        <span class="mono date">Nov 2025 · Revista Brújula</span>
+        <div><h3><a href="#trabajos">Turno noche: una semana con las repartidoras de Constitución</a></h3><p>Crónica de largo aliento sobre mujeres que trabajan en plataformas de delivery entre las 22 y las 6.</p></div>
+        <span class="tag">Crónica</span>
+      </li>
+      <li class="story" data-kind="investigacion">
+        <span class="mono date">Ago 2025 · Diario del Plata</span>
+        <div><h3><a href="#trabajos">Alquileres en pesos, contratos en dólares: lo que muestran 2.400 avisos</a></h3><p>Análisis de datos sobre la dolarización informal del mercado de alquileres porteño.</p></div>
+        <span class="tag">Investigación</span>
+      </li>
+      <li class="story" data-kind="audio">
+        <span class="mono date">2024–2025 · Fuera de Agenda</span>
+        <div><h3><a href="#trabajos">Fuera de Agenda, temporada 2: “Lo que el agua se llevó”</a></h3><p>Pódcast narrativo de seis episodios sobre las inundaciones en el litoral. Guion, conducción y producción.</p></div>
+        <span class="tag">Audio</span>
+      </li>
+      <li class="story" data-kind="entrevista">
+        <span class="mono date">May 2025 · Revista Brújula</span>
+        <div><h3><a href="#trabajos">“Nunca pensé que una fábrica se pudiera extrañar”</a></h3><p>Entrevista con la última delegada de una textil cerrada en Pompeya, treinta años después.</p></div>
+        <span class="tag">Entrevista</span>
+      </li>
+      <li class="story" data-kind="cronica">
+        <span class="mono date">Feb 2025 · Diario del Plata</span>
+        <div><h3><a href="#trabajos">Vaca Muerta de noche: el pueblo que no duerme</a></h3><p>Crónica desde Añelo sobre el crecimiento acelerado de una localidad petrolera.</p></div>
+        <span class="tag">Crónica</span>
+      </li>
+      <li class="story" data-kind="investigacion">
+        <span class="mono date">Oct 2024 · Diario del Plata</span>
+        <div><h3><a href="#trabajos">Los árboles que faltan: dónde se talan y dónde no se replanta</a></h3><p>Cruce de datos abiertos del arbolado urbano con permisos de obra en 15 comunas.</p></div>
+        <span class="tag">Investigación</span>
+      </li>
+    </ol>
+    <p class="empty" id="empty" hidden>No hay trabajos de este formato todavía.</p>
+  </section>
+
+  <section id="temas" aria-labelledby="t-temas">
+    <div class="sec-head"><h2 id="t-temas">Temas que cubro</h2></div>
+    <div class="beats">
+      <div class="beat"><span class="mono">Trabajo</span><h3>Economía de plataformas</h3><p>Repartidores, cuidados, informalidad y nuevas formas de organización sindical.</p></div>
+      <div class="beat"><span class="mono">Ambiente</span><h3>Agua y territorio</h3><p>Contaminación, inundaciones y conflictos por recursos naturales.</p></div>
+      <div class="beat"><span class="mono">Ciudad</span><h3>Vivienda y espacio público</h3><p>Alquileres, urbanización de barrios populares y arbolado.</p></div>
+      <div class="beat"><span class="mono">Datos</span><h3>Periodismo de datos</h3><p>Pedidos de acceso a la información, scraping y visualización.</p></div>
+    </div>
+  </section>
+
+  <section id="trayectoria" aria-labelledby="t-tray">
+    <div class="split">
+      <div>
+        <div class="sec-head"><h2 id="t-tray">Trayectoria</h2></div>
+        <ol class="timeline">
+          <li><span class="yr">2022</span><p>Redactora de investigación<br><small>Diario del Plata · actualidad</small></p></li>
+          <li><span class="yr">2019</span><p>Cronista y editora de sección Sociedad<br><small>Revista Brújula · 2019–2022</small></p></li>
+          <li><span class="yr">2017</span><p>Productora y conductora de pódcast<br><small>Radio Comarca · 2017–2019</small></p></li>
+          <li><span class="yr">2014</span><p>Redactora en la sección Ciudad<br><small>Diario del Plata · 2014–2017</small></p></li>
+        </ol>
+      </div>
+      <div>
+        <div class="sec-head"><h2>Reconocimientos</h2></div>
+        <ol class="timeline">
+          <li><span class="yr">2026</span><p>Premio a la Investigación Ambiental<br><small>Por “El río que nadie mide”</small></p></li>
+          <li><span class="yr">2025</span><p>Mención en periodismo de datos<br><small>Por el análisis de 2.400 avisos de alquiler</small></p></li>
+          <li><span class="yr">2023</span><p>Beca de reportaje transfronterizo<br><small>Cobertura de la cuenca del Paraná</small></p></li>
+          <li><span class="yr">2020</span><p>Finalista, premio a la mejor crónica<br><small>Por “Turno noche”, primera versión</small></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact" aria-labelledby="t-contacto">
+    <div>
+      <span class="mono">Contacto</span>
+      <h2 id="t-contacto">¿Tenés una historia?</h2>
+      <p>Recibo encargos, propuestas de colaboración y datos para investigaciones. Para información sensible, escribime por Signal.</p>
+    </div>
+    <div class="channels">
+      <div class="channel"><span id="c-mail">laraesthermolina@gmail.com</span><button type="button" data-copy="c-mail">Copiar</button></div>
+      <div class="channel"><span id="c-signal">Signal: +54 3795 328810</span><button type="button" data-copy="c-signal">Copiar</button></div>
+      <div class="channel"><span id="c-social">lara_molina01</span><button type="button" data-copy="c-social">Copiar</button></div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mono">© 2026 Lara Molina</span>
+    <span class="mono">Coorientes Capital, Argentina</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.filters button');
+  var items = document.querySelectorAll('[data-kind]');
+  var empty = document.getElementById('empty');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.f, shown = 0;
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      items.forEach(function (el) {
+        var on = f === 'todos' || el.dataset.kind === f;
+        el.hidden = !on;
+        if (on && el.classList.contains('story')) shown++;
+      });
+      empty.hidden = shown > 0;
+    });
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.dataset.copy);
+      var text = el.textContent.replace(/^Signal:\s*/, '');
+      var done = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1600); };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        b.textContent = 'Seleccionado';
+        setTimeout(function () { b.textContent = 'Copiar'; }, 1600);
+      };
+      try {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+
+</body></html>
